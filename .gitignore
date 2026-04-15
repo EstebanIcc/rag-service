@@ -1,0 +1,6 @@
+node_modules/
+.env
+
+# Estado local del RAG (módulos persistidos / Chroma)
+rag-service/data/
+

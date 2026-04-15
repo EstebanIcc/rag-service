@@ -1,0 +1,45 @@
+{
+  "modules": [
+    {
+      "module_id": "soporte_tecnico",
+      "name": "Soporte técnico",
+      "description": "Problemas técnicos, integraciones, APIs, errores y troubleshooting."
+    },
+    {
+      "module_id": "politicas",
+      "name": "Políticas y legal",
+      "description": "Políticas internas, cumplimiento, términos y privacidad."
+    },
+    {
+      "module_id": "demo",
+      "name": "Demo",
+      "description": "Pruebas RAG"
+    },
+    {
+      "module_id": "mi_modulo",
+      "name": "Mi módulo",
+      "description": "Consultas que pueden ir a una API",
+      "services": {
+        "tools": [
+          {
+            "name": "buscar_usuario",
+            "description": "Obtiene datos de usuario por email",
+            "method": "GET",
+            "url": "http://gateway.jelou.ai/jelouapi/v1/utils/users?email={email}",
+            "parameters": [
+              {
+                "key": "email",
+                "description": "Correo del usuario",
+                "required": true
+              }
+            ],
+            "headers": {
+              "Content-Type": "application/json",
+              "x-api-key": "env:JELOU_GATEWAY_API_KEY"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
